@@ -5,6 +5,7 @@ import { initials, isBirthdayToday } from '../lib/format'
 import { isSupabaseConfigured } from '../lib/supabase'
 import { list } from '../lib/db'
 import { useNotify } from '../store/notify'
+import NavIcon from './NavIcon'
 
 const SECTIONS = [
   {
@@ -32,12 +33,12 @@ const SECTIONS = [
 
 // Itens para o bottom-nav mobile (achatado)
 const MOBILE_NAV = [
-  { to: '/', label: 'Início', icon: '🏠', end: true },
-  { to: '/clientes', label: 'Clientes', icon: '👩' },
-  { to: '/agenda', label: 'Agenda', icon: '📅' },
-  { to: '/estoque-uso', label: 'Uso', icon: '🧴' },
-  { to: '/estoque-loja', label: 'Loja', icon: '🛍️' },
-  { to: '/financeiro', label: 'Financeiro', icon: '💰', adminOnly: true },
+  { to: '/', label: 'Início', icon: 'home', end: true },
+  { to: '/clientes', label: 'Clientes', icon: 'users' },
+  { to: '/agenda', label: 'Agenda', icon: 'calendar' },
+  { to: '/estoque-uso', label: 'Uso', icon: 'flask' },
+  { to: '/estoque-loja', label: 'Loja', icon: 'bag' },
+  { to: '/financeiro', label: 'Financeiro', icon: 'wallet', adminOnly: true },
 ]
 
 export default function Layout({ children }) {
@@ -182,12 +183,13 @@ export default function Layout({ children }) {
         </div>
         <button
           onClick={handleLogout}
-          className="flex items-center gap-2 rounded-full bg-primary-light px-3 py-1.5 text-xs font-medium text-primary-dark"
+          className="flex items-center gap-2 rounded-full bg-primary-light px-2.5 py-1.5 text-xs font-medium text-primary-dark"
+          aria-label="Sair"
         >
           <span className="grid h-6 w-6 place-items-center rounded-full bg-primary text-[10px] text-white">
             {initials(user?.nome)}
           </span>
-          Sair
+          <NavIcon name="logout" size={16} className="!h-6 !w-6 !rounded-full text-primary-dark" />
         </button>
       </header>
 
@@ -200,20 +202,27 @@ export default function Layout({ children }) {
       </main>
 
       {/* Bottom nav mobile */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 grid grid-flow-col auto-cols-fr border-t border-primary/10 bg-white/95 backdrop-blur pb-[env(safe-area-inset-bottom)]">
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 grid grid-flow-col auto-cols-fr border-t border-primary/10 bg-white/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(26,10,16,0.06)]">
         {mobileItems.map((item) => (
           <NavLink
             key={item.to}
             to={item.to}
             end={item.end}
             className={({ isActive }) =>
-              `flex flex-col items-center gap-0.5 py-2 text-[10px] font-medium transition ${
-                isActive ? 'text-primary' : 'text-ink/45'
+              `relative flex flex-col items-center gap-0.5 px-1 py-2 text-[10px] font-medium transition ${
+                isActive ? 'text-primary' : 'text-ink/40'
               }`
             }
           >
-            <span className="text-lg">{item.icon}</span>
-            {item.label}
+            {({ isActive }) => (
+              <>
+                {isActive && (
+                  <span className="absolute top-0 h-0.5 w-7 rounded-full bg-primary" />
+                )}
+                <NavIcon name={item.icon} active={isActive} size={18} />
+                <span className={isActive ? 'font-semibold' : ''}>{item.label}</span>
+              </>
+            )}
           </NavLink>
         ))}
       </nav>

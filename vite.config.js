@@ -7,7 +7,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['logo-studio-j.png'],
+      includeAssets: ['logo-studio-j.png', 'favicon.png'],
       manifest: {
         name: 'Studio J — Gestão',
         short_name: 'Studio J',

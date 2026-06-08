@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-primary: #e91e8c;
+  --color-primary-hover: #c2185b;
+  --color-primary-light: #fce4ec;
+  --color-primary-dark: #880e4f;
+  --color-accent: #b3e5fc;
+  --color-warn: #fb8c00;
+
+  --color-ink: #1a0a10;
+  --color-muted: #aaaaaa;
+  --color-soft: #f5f5f5;
+  --color-page: #fdf4f7;
+  --color-rosebg: #fdf4f7;
+  --color-sidebar: #1a0a10;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+
+  --radius-card: 14px;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-page);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tipografia de títulos */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Scrollbar discreta */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #e8c5d6;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Animação simples para entradas */
+@keyframes fadeup {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fadeup {
+  animation: fadeup 0.25s ease both;
+}
